@@ -49,6 +49,21 @@ pipeline {
                 }
             }
         }
+	stage('Deploy Application') {
+    	    steps {
+        	sh '''
+            	docker pull $IMAGE:$VERSION
+
+            	docker rm -f production-app || true
+
+            	docker run -d \
+                	--name production-app \
+                	--restart unless-stopped \
+                	-p 5003:5000 \
+                	$IMAGE:$VERSION
+        	'''
+	    }
+	}
     }
 
     post {
